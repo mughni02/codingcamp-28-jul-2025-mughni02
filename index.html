@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <!-- Tailwind CSS CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header p-[8px]"> 
+        <div class="logo rounded-[50%] h-[50px] w-[50px]"></div>
+
+        <nav>
+            <a class="border rounded=[4px] px-[8px] py-[4px]" href="#">Home</a>
+            <a class="border rounded=[4px] px-[8px] py-[4px]" href="#">Our Profile</a>
+            <a class="border rounded=[4px] px-[8px] py-[4px]" href="#">Portofolio</a>
+            <a class="border rounded=[4px] px-[8px] py-[4px]" href="#">Message Us</a>
+        </nav>
+    </header>
+    
+    <hr />
+
+    <main>
+        <section class="p-[16px]" id="home">
+            <h1 calss="text-[24px] font-bold">Welcome <span id="welcome-speech"></span> to our website</h1>
+            <p class="text-[16px]"></p>
+
+            <div class="h-[500px] banner-img"></div>
+        </section>
+
+        <hr />
+
+        <section class="p-[16px] min-h-[500px]" id="our-portfolio">
+            <h1 calss="text-[24px] font-bold">Our Profile</h1>
+            <p class="text-[16px]">Kami adalah tim profesional yang berpengalaman di bidang teknologi informasi, khususnya dalam pengembangan website dan aplikasi digital. Dengan semangat inovasi dan komitmen tinggi, kami selalu berusaha memberikan solusi terbaik untuk setiap kebutuhan klien. Kepercayaan dan kepuasan pelanggan adalah prioritas utama kami.</p>
+        </section>
+
+        <hr />
+
+        <section class="p-[16px] min-h-[500px]" id="portfolio">
+            <h1 calss="text-[24px] font-bold">Portfolio</h1>
+            <p class="text-[16px]">Berikut adalah beberapa proyek terbaik yang telah kami kerjakan, mulai dari pengembangan website, aplikasi mobile, hingga solusi digital lainnya untuk berbagai klien. Kami selalu berkomitmen memberikan hasil terbaik dan inovatif di setiap karya kami</p>
+        </section>
+
+        <hr />
+
+        <section class="text-center py-16">
+            <h3 class="text-2xl font-bold mb-12">Our Headquarter</h3>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-y-10 md:gap-x-16">
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-40 h-40 rounded-full border-2 border-gray-500"></div>
+                    <p class="mt-4 font-semibold text-lg">Jakarta</p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-40 h-40 rounded-full border-2 border-gray-500"></div>
+                    <p class="mt-4 font-semibold text-lg">Bandung</p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-40 h-40 rounded-full border-2 border-gray-500"></div>
+                    <p class="mt-4 font-semibold text-lg">Surabaya</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <hr />
+        
+        <!-- Message Us Section -->
+        <section class="p-[16px] min-h-[500px]" id="message-us">
+            <h1 calss="text-[24px] font-bold">Message Us</h1>
+            <p class="text-[16px]">&nbsp;</p>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <form class="flex-1 space-y-4" id="main-form" onsubmit="validateForm(); return false;">
+                    <div>
+                        <label for="name-input" class="block mb-1">Nama:</label>
+                        <input class="w-full border rounded-[4px] px-[8px] py-[4px]" type="text" id="name-input" name="name" required>
+                    </div>
+
+                    <div>
+                        <label for="birth-date-input" class="block mb-1">Tanggal Lahir:</label>
+                        <input class="w-full border rounded-[4px] px-[8px] py-[4px]" type="date" id="birth-date-input" name="birthDate" required>
+                    </div>
+
+                    <div>
+                        <label class="block mb-1">Jenis Kelamin:</label>
+                        <div class="flex items-center gap-4">
+                            <input type="radio" id="gender-male" name="gender" value="Laki-Laki" required> 
+                            <label for="gender-male">Laki-Laki</label>
+                            <input type="radio" id="gender-female" name="gender" value="Perempuan" required>
+                            <label for="gender-female">Perempuan</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message-input" class="block mb-1">Pesan:</label>
+                        <textarea class="w-full border rounded-[4px] px-[8px] py-[4px]" id="message-input" name="message" rows="4" required></textarea>
+                    </div>
+
+                    <button class="w-full border rounded-[4px] px-[8px] py-[4px] bg-gray-200 hover:bg-gray-300" type="submit">Submit</button>
+                </form>
+
+                <aside class="flex-1 min-h-[200px] rounded-[4px] border p-4 text-left" style="text-align: left !important;">
+                    <p><strong>Current time :</strong> <span id="output-time"></span></p>
+                    <p><strong>Nama :</strong> <span id="output-name"></span></p>
+                    <p><strong>Tanggal Lahir :</strong> <span id="output-birth-date"></span></p>
+                    <p><strong>Jenis Kelamin :</strong> <span id="output-gender"></span></p>
+                    <p><strong>Pesan :</strong> <span id="output-message"></span></p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <hr />
+
+    <footer class="text-center p-[20px] bg-gray-200">
+        <p>&copy; 2025 Faiz Company. All right reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
